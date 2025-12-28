@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Python Docker App - Linux Edition</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: 'Ubuntu', 'Segoe UI', Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-top: 40px;
+            text-align: center;
+        }
+        h1 {
+            color: #4a5568;
+            margin-bottom: 10px;
+        }
+        .linux-logo {
+            font-size: 48px;
+            margin: 20px 0;
+        }
+        .counter-box {
+            background: #f7fafc;
+            border: 3px solid #cbd5e0;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        .counter-number {
+            font-size: 72px;
+            color: #2d3748;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .info-box {
+            background: #e6fffa;
+            border-left: 5px solid #38b2ac;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+            border-radius: 0 10px 10px 0;
+        }
+        .terminal {
+            background: #2d3748;
+            color: #81e6d9;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            text-align: left;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 10px;
+            background: #4299e1;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #3182ce;
+            transform: translateY(-2px);
+        }
+        .footer {
+            margin-top: 40px;
+            color: #718096;
+            font-size: 14px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+        .step {
+            background: #fed7d7;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="linux-logo">🐧</div>
+        <h1>🐍 Python Docker Application</h1>
+        <h3>Running on Linux Container</h3>
+        
+        <div class="counter-box">
+            <h2>Page Visit Counter</h2>
+            <div class="counter-number">{{ count }}</div>
+            <p>Refresh the page to increase the counter!</p>
+        </div>
+        
+        <div class="info-box">
+            <strong>📊 Container Information:</strong><br>
+            • Server Time: {{ time }}<br>
+            • Hostname: {{ hostname }}<br>
+            • Data is persisted in Docker volume
+        </div>
+        
+        <div style="margin: 30px 0;">
+            <a href="/" class="btn">🔄 Refresh Counter</a>
+            <a href="/health" class="btn" style="background: #48bb78;">🏥 Health Check</a>
+            <a href="/reset" class="btn" style="background: #ed8936;">🔄 Reset Counter</a>
+        </div>
+        
+        <div class="terminal">
+            <strong>📟 Terminal Commands Used:</strong><br>
+            $ docker build -t python-web-app .<br>
+            $ docker run -d -p 5000:5000 python-web-app<br>
+            $ docker ps<br>
+            # View logs: docker logs [container_id]<br>
+            # Shell access: docker exec -it [container_id] /bin/bash
+        </div>
+        
+        <div class="step">
+            🐳 Docker Commands Ready:<br>
+            Build: <code>docker build -t yourname/python-app .</code><br>
+            Run: <code>docker run -p 5000:5000 yourname/python-app</code>
+        </div>
+        
+        <div class="footer">
+            <p>✅ Created on Linux | ✅ Containerized with Docker | ✅ Ready for Docker Hub</p>
+            <p>📁 Project files: app.py, Dockerfile, requirements.txt, templates/index.html</p>
+            <p>👨‍💻 Use <code>curl localhost:5000/health</code> to test from terminal</p>
+        </div>
+    </div>
+</body>
+</html>
