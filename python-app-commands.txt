@@ -303,7 +303,8 @@ View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux
                                                                                                   i Info →   U  In Use
 IMAGE                        ID             DISK USAGE   CONTENT SIZE   EXTRA
 portainer/portainer-ce:lts   c2353b2bd0db        247MB         60.9MB    U   
-python-web-app:latest        906235c5bb92        447MB          117MB        
+python-web-app:latest        906235c5bb92        447MB          117MB 
+
 [smaharjan@cachyos python-docker-project]$ docker run -d -p 5000:5000 --name my-python-app python-web-app
 19a9fb9c0cb3553f055bfd72c417d5021c3a96bf565e4a216c6a566e5e800f9c
 
@@ -318,8 +319,6 @@ CONTAINER ID   IMAGE                        COMMAND           CREATED         ST
   "status": "healthy",
   "timestamp": "2025-12-27T09:34:08.208852"
 }
-
-[smaharjan@cachyos python-docker-project]$ docker run -d -p 5000:5000 my-python-app
 
 ##view logs(not important to perform)
 [smaharjan@cachyos python-docker-project]$ docker logs my-python-app
