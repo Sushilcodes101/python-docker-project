@@ -15,12 +15,9 @@ from flask import Flask, render_template
 import os
 import json
 import datetime
-
 app = Flask(__name__)
-
 # File to store counter data
 COUNTER_FILE = 'data/counter.json'
-
 def read_counter():
     """Read the current counter value from file"""
     try:
@@ -29,7 +26,6 @@ def read_counter():
             return data.get('count', 0)
     except (FileNotFoundError, json.JSONDecodeError):
         return 0
-
 def write_counter(count):
     """Write the counter value to file"""
     # Ensure data directory exists
@@ -37,7 +33,6 @@ def write_counter(count):
 
     with open(COUNTER_FILE, 'w') as f:
         json.dump({'count': count}, f)
-
 @app.route('/')
 def home():
     """Home page with counter"""
@@ -52,21 +47,18 @@ def home():
                           count=new_count,
                           time=current_time,
                           hostname=os.uname().nodename)
-
 @app.route('/health')
 def health():
     """Health check endpoint for Docker"""
     return {'status': 'healthy',
             'service': 'python-web-app',
             'timestamp': datetime.datetime.now().isoformat()}
-
 @app.route('/reset')
 def reset():
     """Reset the counter to zero"""
     write_counter(0)
     return {'message': 'Counter reset to 0',
             'timestamp': datetime.datetime.now().isoformat()}
-
 if __name__ == '__main__':
     # Create data directory if it doesn't exist
     os.makedirs('data', exist_ok=True)
@@ -80,6 +72,7 @@ if __name__ == '__main__':
 Flask==2.3.3
 
 [smaharjan@cachyos python-docker-project]$ mkdir templates
+
 [smaharjan@cachyos python-docker-project]$ nano templates/index.html
 
 <!DOCTYPE html>
@@ -194,13 +187,11 @@ Flask==2.3.3
             • Hostname: {{ hostname }}<br>
             • Data is persisted in Docker volume
         </div>
-
         <div style="margin: 30px 0;">
             <a href="/" class="btn">🔄 Refresh Counter</a>
             <a href="/health" class="btn" style="background: #48bb78;">🏥 Health Check</a>
             <a href="/reset" class="btn" style="background: #ed8936;">🔄 Reset Counter</a>
         </div>
-
         <div class="terminal">
             <strong>📟 Terminal Commands Used:</strong><br>
             $ docker build -t python-web-app .<br>
@@ -209,13 +200,11 @@ Flask==2.3.3
             # View logs: docker logs [container_id]<br>
             # Shell access: docker exec -it [container_id] /bin/bash
         </div>
-
         <div class="step">
             🐳 Docker Commands Ready:<br>
             Build: <code>docker build -t yourname/python-app .</code><br>
             Run: <code>docker run -p 5000:5000 yourname/python-app</code>
         </div>
-
         <div class="footer">
             <p>✅ Created on Linux | ✅ Containerized with Docker | ✅ Ready for Docker Hub</p>
             <p>📁 Project files: app.py, Dockerfile, requirements.txt, templates/index.html</p>
@@ -229,45 +218,34 @@ Flask==2.3.3
 
 # Use official Python slim image (Linux-based)
 FROM python:3.9-slim
-
 # Set environment variables
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 ENV FLASK_APP=app.py
 ENV FLASK_ENV=production
-
 # Set working directory in container
 WORKDIR /app
-
 # Install system dependencies (for Linux)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc \
     && rm -rf /var/lib/apt/lists/*
-
 # Copy requirements file
 COPY requirements.txt .
-
 # Install Python dependencies
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
-
 # Copy application code
 COPY . .
-
 # Create non-root user for security (Linux best practice)
 RUN useradd -m -u 1000 appuser && chown -R appuser:appuser /app
 USER appuser
-
 # Create data directory for persistence
 RUN mkdir -p data
-
 # Expose port 5000
 EXPOSE 5000
-
 # Health check (Linux compatible)
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"
-
 # Run the application
 CMD ["python", "app.py"]
 
@@ -277,9 +255,11 @@ total 12
 -rw-r--r-- 1 smaharjan smaharjan 1098 Dec 27 15:13 Dockerfile
 -rw-r--r-- 1 smaharjan smaharjan   13 Dec 27 15:12 requirements.txt
 drwxr-xr-x 1 smaharjan smaharjan   20 Dec 27 15:13 templates
+
 [smaharjan@cachyos python-docker-project]$ ls -la templates/
 total 8
 -rw-r--r-- 1 smaharjan smaharjan 4538 Dec 27 15:13 index.html
+
 [smaharjan@cachyos python-docker-project]$ docker build -t python-web-app .
 [+] Building 62.0s (14/14) FINISHED                                                              docker:desktop-linux
  => [internal] load build definition from Dockerfile                                                             0.0s
@@ -360,6 +340,7 @@ Press CTRL+C to quit
 127.0.0.1 - - [27/Dec/2025 09:33:39] "GET /health HTTP/1.1" 200 -
 192.168.65.1 - - [27/Dec/2025 09:34:08] "GET /health HTTP/1.1" 200 -
 127.0.0.1 - - [27/Dec/2025 09:34:09] "GET /health HTTP/1.1" 200 -
+
 [smaharjan@cachyos python-docker-project]$ docker inspect my-python-app
 [
     {
@@ -689,6 +670,7 @@ micropython/unix                    Run the MicroPython unix port in a container
 ##now stopping the locally running and removing
 [smaharjan@cachyos python-docker-project]$ docker stop my-python-app
 my-python-app
+
 [smaharjan@cachyos python-docker-project]$ docker rm my-python-app
 my-python-app
 
