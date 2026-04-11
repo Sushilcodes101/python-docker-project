@@ -319,6 +319,8 @@ CONTAINER ID   IMAGE                        COMMAND           CREATED         ST
   "timestamp": "2025-12-27T09:34:08.208852"
 }
 
+[smaharjan@cachyos python-docker-project]$ docker run -d -p 5000:5000 my-python-app
+
 ##view logs(not important to perform)
 [smaharjan@cachyos python-docker-project]$ docker logs my-python-app
 🚀 Starting Python Flask Application...
@@ -340,8 +342,6 @@ Press CTRL+C to quit
 127.0.0.1 - - [27/Dec/2025 09:33:39] "GET /health HTTP/1.1" 200 -
 192.168.65.1 - - [27/Dec/2025 09:34:08] "GET /health HTTP/1.1" 200 -
 127.0.0.1 - - [27/Dec/2025 09:34:09] "GET /health HTTP/1.1" 200 -
-
-[smaharjan@cachyos python-docker-project]$ docker run -d -p 5000:5000 my-python-app
 
 [smaharjan@cachyos python-docker-project]$ docker inspect my-python-app
 [
